@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Tierra de Esperanza - Empleo</title>
+    <style>
+        :root { 
+            --primary: #4a7c59;        /* Verde principal de la ONG */
+            --primary-dark: #2d5a3a;
+            --secondary: #d9b382;       /* Color tierra cálido */
+            --bg: #f9f5f0;              /* Fondo crema claro */
+            --text: #2c3e50;             /* Texto oscuro */
+            --card-bg: #ffffff;
+            --accent: #c44536;           /* Acento terracota */
+        }
+        
+        /* Reset y base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html, body {
+            margin: 0;
+            padding: 0;
+            padding-top: 30px !important;  /* Respeta barra de estado */
+            background: var(--bg);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; 
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        body {
+            padding: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Tarjetas y contenedores */
+        .card { 
+            background: var(--card-bg); 
+            padding: 24px; 
+            border-radius: 20px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05); 
+            margin-bottom: 24px; 
+            border: 1px solid #e8e0d5; 
+        }
+        
+        h1, h2, h3 {
+            color: var(--primary-dark);
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        
+        h2 { 
+            margin: 0 0 16px 0; 
+            font-size: 1.3rem; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px;
+        }
+        
+        /* Encabezado con logo y nombre */
+        .ong-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .ong-logo {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            box-shadow: 0 6px 12px rgba(74, 124, 89, 0.3);
+        }
+        
+        .ong-nombre {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+        
+        .ong-lema {
+            font-size: 1rem;
+            color: var(--text);
+            opacity: 0.8;
+            font-style: italic;
+        }
+        
+        /* Sección de información */
+        .info-section {
+            background: linear-gradient(135deg, #f0f7f0, #ffffff);
+            border-left: 6px solid var(--primary);
+        }
+        
+        .info-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .info-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        
+        .info-icon {
+            background: var(--secondary);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .info-content h3 {
+            margin-bottom: 4px;
+            color: var(--primary-dark);
+        }
+        
+        .info-content p {
+            font-size: 0.95rem;
+            color: #4a5568;
+        }
+        
+        /* Sección "Cómo ayudar" */
+        .help-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        
+        .help-button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(217, 179, 130, 0.3);
+        }
+        
+        .help-button:hover {
+            background: #c9a26c;
+            transform: scale(0.98);
+        }
+        
+        .help-button.secondary {
+            background: var(--primary);
+            box-shadow: 0 4px 6px rgba(74, 124, 89, 0.3);
+        }
+        
+        /* Formulario de búsqueda (manteniendo funcionalidad) */
+        .grid { 
+            display: flex; 
+            flex-direction: column;
+            gap: 12px; 
+            margin-bottom: 16px; 
+        }
+        
+        input, select, textarea { 
+            padding: 14px 16px; 
+            border: 1.5px solid #d9c8b5; 
+            border-radius: 14px; 
+            font-size: 16px; 
+            width: 100%; 
+            outline: none; 
+            background: #fff9f2;
+            transition: all 0.2s;
+        }
+        
+        input:focus, select:focus, textarea:focus { 
+            border-color: var(--primary); 
+            background: white;
+            box-shadow: 0 0 0 4px rgba(74, 124, 89, 0.1);
+        }
+        
+        button { 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            padding: 16px; 
+            border-radius: 14px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            width: 100%; 
+            font-size: 1rem; 
+            transition: all 0.2s; 
+            margin-bottom: 0;
+            box-shadow: 0 4px 6px rgba(74, 124, 89, 0.2);
+        }
+        
+        button.secundario { 
+            background: #64748b; 
+        }
+        
+        button.exito { 
+            background: #10b981; 
+        }
+        
+        button.peligro { 
+            background: #ef4444; 
+        }
+
+        /* Panel de búsqueda activa (misma funcionalidad, nuevo estilo) */
+        #panelBusqueda {
+            background: linear-gradient(145deg, white, #faf7f2);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 24px;
+            border: 2px solid var(--primary);
+            box-shadow: 0 8px 25px rgba(74, 124, 89, 0.15);
+        }
+        
+        .panel-titulo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+        
+        .contador-grande {
+            background: var(--primary);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .portal-destacado {
+            background: #fdfaf5;
+            padding: 20px;
+            border-radius: 16px;
+            margin: 16px 0;
+            border-left: 6px solid var(--primary);
+        }
+        
+        .portal-nombre {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .portal-indice {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+        
+        .botones-accion {
+            display: flex;
+            gap: 10px;
+            margin: 16px 0 8px;
+        }
+        
+        .botones-accion button {
+            flex: 1;
+            margin: 0;
+            padding: 14px 5px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .mensaje-estado {
+            text-align: center;
+            padding: 12px;
+            background: #fdfaf5;
+            border-radius: 12px;
+            margin-top: 12px;
+            font-size: 0.95rem;
+            color: #4a5568;
+            border: 1px dashed #d9c8b5;
+        }
+
+        /* Lista de portales (se mantiene igual) */
+        #listaPortales { 
+            margin-top: 16px; 
+            max-height: 400px; 
+            overflow-y: auto; 
+            border-radius: 12px;
+        }
+        
+        .btn-portal { 
+            display: flex; 
+            align-items: center; 
+            width: 100%; 
+            padding: 14px; 
+            margin-bottom: 8px;
+            background: white; 
+            border: 1.5px solid #e8e0d5; 
+            border-radius: 12px; 
+            text-decoration: none; 
+            color: var(--text); 
+            font-size: 0.95rem; 
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .btn-portal.visitado { 
+            background: #e6f4e6 !important; 
+            border-color: var(--primary); 
+            color: var(--primary-dark); 
+        }
+        
+        .btn-portal.actual { 
+            border: 2px solid var(--primary) !important; 
+            background: #f0f7f0 !important; 
+        }
+        
+        .num { 
+            background: #e8e0d5; 
+            border-radius: 30px; 
+            width: 28px; 
+            height: 28px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin-right: 12px; 
+            font-size: 0.8rem; 
+            font-weight: 600;
+            flex-shrink: 0; 
+        }
+        
+        .visitado .num { 
+            background: var(--primary); 
+            color: white; 
+        }
+        
+        .actual .num { 
+            background: var(--primary); 
+            color: white; 
+        }
+
+        /* Seguimientos */
+        .seguimiento-item { 
+            background: #fef9e7; 
+            border-left: 6px solid #fbbf24; 
+            padding: 16px; 
+            margin-bottom: 12px; 
+            border-radius: 12px; 
+            position: relative;
+        }
+        
+        .seguimiento-item.completado { 
+            background: #e6f4e6; 
+            border-left-color: var(--primary); 
+        }
+        
+        /* Sección legal */
+        .legal-section {
+            margin-top: 30px;
+            border-top: 2px solid #d9c8b5;
+            padding-top: 20px;
+        }
+        
+        .legal-summary {
+            background: #f0f7f0;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .legal-summary p {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .legal-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 16px 0;
+        }
+        
+        .legal-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .contacto-info {
+            text-align: center;
+            color: #4a5568;
+            font-size: 0.9rem;
+            margin: 16px 0;
+        }
+        
+        /* Pie de página */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO CON LOGO Y NOMBRE DE LA ONG -->
+    <div class="ong-header">
+        <div class="ong-logo">🌍</div>
+        <div class="ong-nombre">Tierra de Esperanza</div>
+        <div class="ong-lema">"Loving care for refugees in Spain"</div>
+    </div>
+
+    <!-- SECCIÓN: QUIÉNES SOMOS -->
+    <div class="card info-section">
+        <h2>🤝 Sobre Tierra de Esperanza</h2>
+        <p style="margin-bottom: 16px;">Somos una organización que acompaña a refugiados en España, ayudándoles a integrarse y construir una nueva vida con dignidad y esperanza.</p>
+        
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-icon">🌍</div>
+                <div class="info-content">
+                    <h3>Nuestra Misión</h3>
+                    <p>Ser un espacio comunitario para ayudar, caminar juntos, compartir herramientas y ser el vínculo entre personas y recursos.</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-icon">❤️</div>
+                <div class="info-content">
+                    <h3>Cómo ayudamos</h3>
+                    <p>Acompañamos en compras, trámites, atención médica y adaptación cultural. Estamos en el día a día con quienes llegan.</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-icon">🤲</div>
+                <div class="info-content">
+                    <h3>Valores</h3>
+                    <p>Respeto por la cultura, creencias y familia. Apoyo físico, espiritual y emocional basado en principios evangélicos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: EL PROBLEMA (inspirada en la web) -->
+    <div class="card">
+        <h2>⚠️ Realidad que enfrentan</h2>
+        <p style="margin-bottom: 12px;">Muchas personas huyen de situaciones difíciles:</p>
+        <ul style="margin-left: 20px; margin-bottom: 16px; color: #4a5568;">
+            <li>Pobreza y falta de empleo</li>
+            <li>Guerra y desplazamiento</li>
+            <li>Hambre y violencia religiosa</li>
+            <li>Barrera del idioma</li>
+            <li>Choque cultural</li>
+        </ul>
+        <p>Les ayudamos a construir una nueva vida con herramientas y amor.</p>
+    </div>
+
+    <!-- SECCIÓN: CÓMO AYUDAR (botones de acción) -->
+    <div class="card">
+        <h2>🙌 ¿Cómo puedes ayudar?</h2>
+        <div class="help-buttons">
+            <button class="help-button" onclick="window.open('https://tierradeesperanza.org/donar', '_blank')">
+                💰 Hacer un donativo
+            </button>
+            <button class="help-button secondary" onclick="window.open('https://tierradeesperanza.org/voluntariado', '_blank')">
+                👥 Ser voluntario
+            </button>
+            <button class="help-button" style="background: #c44536;" onclick="window.open('https://tierradeesperanza.org/contacto', '_blank')">
+                📧 Contactar
+            </button>
+        </div>
+    </div>
+
+    <!-- CONFIGURACIÓN DE BÚSQUEDA (funcionalidad original) -->
+    <div class="card">
+        <h2>🔍 Buscar empleo</h2>
+        <p style="margin-bottom: 12px;">Accede a 37 portales de trabajo para ayudar en la integración laboral.</p>
+        <div class="grid">
+            <input type="text" id="puesto" placeholder="¿Qué puesto buscas? (ej: camarero, limpiadora...)" value="limpiadora">
+            <input type="text" id="lugar" placeholder="Ciudad o código postal" value="Cádiz">
+            <select id="radio">
+                <option value="0">Solo en esta localidad</option>
+                <option value="15">➕ 15 km a la redonda</option>
+                <option value="50">➕ 50 km a la redonda</option>
+            </select>
+        </div>
+        <button onclick="iniciarBusqueda()" id="btnIniciar">🚀 INICIAR BÚSQUEDA EN 37 PORTALES</button>
+    </div>
+
+    <!-- PANEL DE BÚSQUEDA ACTIVA (funcionalidad original) -->
+    <div id="panelBusqueda">
+        <div class="panel-titulo">
+            <span>🔍 BÚSQUEDA ACTIVA</span>
+            <span class="contador-grande" id="contadorPanel">0/37</span>
+        </div>
+        
+        <div class="portal-destacado" id="portalDestacado">
+            <div class="portal-nombre" id="nombrePortal">InfoJobs</div>
+            <div class="portal-indice" id="indicePortal">Portal 1 de 37</div>
+        </div>
+        
+        <div class="botones-accion">
+            <button onclick="abrirPortalActual()" class="secundario" id="btnAbrir">🌐 ABRIR ESTE PORTAL</button>
+            <button onclick="marcarSiguiente()" class="exito" id="btnSiguiente">⏭️ SIGUIENTE PORTAL</button>
+            <button onclick="reiniciarBusqueda()" class="peligro" id="btnReiniciar">⟲ REINICIAR</button>
+        </div>
+        
+        <div class="mensaje-estado" id="mensajePanel">
+            Inicia una búsqueda para comenzar
+        </div>
+    </div>
+
+    <!-- LISTA DE PORTALES (funcionalidad original) -->
+    <div class="card">
+        <h2>📂 Todos los portales</h2>
+        <button class="secundario" onclick="alternarLista()" id="btnToggle">📋 MOSTRAR LISTA COMPLETA</button>
+        <div id="listaPortales" style="display: none;"></div>
+    </div>
+
+    <!-- SEGUIMIENTOS (funcionalidad original) -->
+    <div class="card">
+        <h2>📋 Mis seguimientos</h2>
+        <div class="grid">
+            <input type="text" id="seguimiento-puesto" placeholder="Nombre de la oferta">
+            <input type="date" id="seguimiento-fecha">
+            <textarea id="seguimiento-notas" placeholder="Notas: teléfono, requisitos, fechas..."></textarea>
+        </div>
+        <button onclick="agregarSeguimiento()">➕ GUARDAR SEGUIMIENTO</button>
+        <div id="seguimientos-lista"></div>
+    </div>
+
+    <!-- SECCIÓN LEGAL Y CONTACTO -->
+    <div class="legal-section">
+        <div class="legal-summary">
+            <h3 style="margin-bottom: 12px;">📄 Información legal</h3>
+            <p><strong>Tierra de Esperanza</strong> es una organización sin ánimo de lucro dedicada al apoyo de refugiados en España.</p>
+            <p><strong>Datos de contacto:</strong> info@tierradeesperanza.org</p>
+            <p><strong>Protección de datos:</strong> Esta aplicación almacena únicamente información en tu dispositivo. No compartimos datos con terceros.</p>
+        </div>
+        
+        <div class="legal-links">
+            <a href="#" onclick="alert('Términos y condiciones: Esta app es para uso personal y colaboración con la ONG. Los datos de búsqueda se guardan localmente.')">Términos</a>
+            <a href="#" onclick="alert('Política de privacidad: No recopilamos información personal. Los seguimientos se almacenan solo en tu teléfono.')">Privacidad</a>
+            <a href="#" onclick="alert('Contacto: info@tierradeesperanza.org - Web: tierradeesperanza.org')">Contacto</a>
+        </div>
+        
+        <div class="contacto-info">
+            <p>✉️ info@tierradeesperanza.org</p>
+            <p>🌐 www.tierradeesperanza.org</p>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 Tierra de Esperanza. Todos los derechos reservados.</p>
+            <p style="margin-top: 8px;">App desarrollada para facilitar la búsqueda de empleo a refugiados.</p>
+        </div>
+    </div>
+
+    <script>
+        // LISTA DE 37 PORTALES DE EMPLEO (MISMA QUE ANTES)
+        const portales = [
+            { n: "InfoJobs", u: "https://www.infojobs.net/jobsearch/search-results/list.xhtml?keyword=" },
+            { n: "Indeed", u: "https://es.indeed.com/jobs?q=" },
+            { n: "LinkedIn Jobs", u: "https://www.linkedin.com/jobs/search/?keywords=" },
+            { n: "Infoempleo", u: "https://www.infoempleo.com/trabajo/de/" },
+            { n: "Turijobs", u: "https://www.turijobs.com/trabajo/" },
+            { n: "Tecnoempleo", u: "https://www.tecnoempleo.com/busqueda-empleo.php?te=" },
+            { n: "Monster", u: "https://www.monster.es/trabajo/buscar?q=" },
+            { n: "Jooble", u: "https://es.jooble.org/trabajo/" },
+            { n: "Milanuncios", u: "https://www.milanuncios.com/ofertas-de-empleo/?demanda=n&palabras=" },
+            { n: "Jobtoday", u: "https://jobtoday.com/es/trabajo?q=" },
+            { n: "CornerJob", u: "https://www.cornerjob.com/es/j/search?q=" },
+            { n: "Trovit", u: "https://empleo.trovit.es/empleo/" },
+            { n: "Mitula", u: "https://trabajo.mitula.com/trabajo-de/" },
+            { n: "Randstad", u: "https://www.randstad.es/candidatos/ofertas-empleo/buscar?query=" },
+            { n: "Adecco", u: "https://www.adecco.es/ofertas-trabajo?q=" },
+            { n: "Manpower", u: "https://www.manpower.es/es/buscar-trabajo?keywords=" },
+            { n: "Empléate", u: "https://www.empleate.gob.es/empleo/#/ofertas/busqueda?palabraClave=" },
+            { n: "Hacesfalta", u: "https://www.hacesfalta.org/oportunidades/busqueda/?busqueda=" },
+            { n: "BeBee", u: "https://es.bebee.com/jobs?term=" },
+            { n: "Domestika", u: "https://www.domestika.org/es/jobs/search?query=" },
+            { n: "Trabajando.es", u: "https://www.trabajando.es/empleos/resultados?p=" },
+            { n: "Evoluzion", u: "https://www.evoluzion.es/ofertas-de-trabajo?q=" },
+            { n: "SimplyHired", u: "https://www.simplyhired.es/search?q=" },
+            { n: "Glassdoor", u: "https://www.glassdoor.es/Empleo/index.htm?keyword=" },
+            { n: "StudentJob", u: "https://www.studentjob.es/vacantes?keywords=" },
+            { n: "Primer Empleo", u: "https://www.primerempleo.com/empleo/busqueda.asp?q=" },
+            { n: "Experteer", u: "https://www.experteer.es/jobs/search?query=" },
+            { n: "Opción Empleo", u: "https://www.opcionempleo.com/buscar/trabajo?s=" },
+            { n: "Trabajamos", u: "https://www.trabajamos.cl/empleos?q=" },
+            { n: "Tablon Anuncios", u: "https://www.tablondeanuncios.com/trabajo/?palabra=" },
+            { n: "Computrabajo", u: "https://www.computrabajo.es/ofertas-de-trabajo/?q=" },
+            { n: "Michael Page", u: "https://www.michaelpage.es/jobs/" },
+            { n: "Robert Walters", u: "https://www.robertwalters.es/busqueda-de-empleo.html?q=" },
+            { n: "Page Personnel", u: "https://www.pagepersonnel.es/browse/jobs/" },
+            { n: "Buscojobs", u: "https://www.buscojobs.es/ofertas/q-" },
+            { n: "Puntolab", u: "https://puntolab.es/?s=" },
+            { n: "Gente Hosteleria", u: "https://gentedehosteleria.com/?s=" }
+        ];
+
+        let indiceActual = 0;
+        let busquedaActiva = false;
+        let puestoActual = "limpiadora";
+        let lugarActual = "Cádiz";
+
+        window.onload = () => {
+            renderizarListaPortales();
+            cargarEstadoGuardado();
+            cargarSeguimientos();
+        };
+
+        function cargarEstadoGuardado() {
+            const estadoGuardado = localStorage.getItem('estadoBusqueda');
+            if (estadoGuardado) {
+                try {
+                    const estado = JSON.parse(estadoGuardado);
+                    indiceActual = estado.indice || 0;
+                    busquedaActiva = estado.activa || false;
+                    puestoActual = estado.puesto || "limpiadora";
+                    lugarActual = estado.lugar || "Cádiz";
+                    
+                    document.getElementById('puesto').value = puestoActual;
+                    document.getElementById('lugar').value = lugarActual;
+                    
+                    if (busquedaActiva) {
+                        actualizarPanelBusqueda();
+                    }
+                } catch (e) {}
+            }
+        }
+
+        function guardarEstado() {
+            const estado = {
+                indice: indiceActual,
+                activa: busquedaActiva,
+                puesto: puestoActual,
+                lugar: lugarActual
+            };
+            localStorage.setItem('estadoBusqueda', JSON.stringify(estado));
+        }
+
+        function renderizarListaPortales() {
+            const contenedor = document.getElementById('listaPortales');
+            contenedor.innerHTML = '';
+            portales.forEach((p, index) => {
+                const btn = document.createElement('div');
+                btn.className = 'btn-portal';
+                btn.id = 'portal-' + index;
+                btn.innerHTML = `<span class="num">${index + 1}</span> ${p.n}`;
+                
+                if (localStorage.getItem('visitado-' + index)) {
+                    btn.classList.add('visitado');
+                }
+
+                btn.onclick = () => {
+                    const puesto = document.getElementById('puesto').value.trim() || "trabajo";
+                    const lugar = document.getElementById('lugar').value.trim();
+                    marcarVisitado(index);
+                    window.open(construirURLPortal(p, puesto, lugar), '_blank');
+                };
+                contenedor.appendChild(btn);
+            });
+            
+            if (busquedaActiva) {
+                document.querySelectorAll('.btn-portal').forEach(el => el.classList.remove('actual'));
+                const portalElement = document.getElementById('portal-' + indiceActual);
+                if (portalElement) portalElement.classList.add('actual');
+            }
+        }
+
+        function construirURLPortal(portal, puesto, lugar) {
+            let urlCompleta = portal.u;
+            const puestoEncoded = encodeURIComponent(puesto || "trabajo");
+            const lugarEncoded = encodeURIComponent(lugar || "");
+            
+            if (portal.n === "InfoJobs") {
+                urlCompleta += puestoEncoded + (lugar ? "&province=" + lugarEncoded : "");
+            } else if (portal.n === "Indeed") {
+                urlCompleta += puestoEncoded + (lugar ? "&l=" + lugarEncoded : "");
+            } else if (portal.n === "LinkedIn Jobs") {
+                urlCompleta += puestoEncoded + (lugar ? "&location=" + lugarEncoded : "");
+            } else {
+                urlCompleta += puestoEncoded;
+            }
+            return urlCompleta;
+        }
+
+        function iniciarBusqueda() {
+            const puesto = document.getElementById('puesto').value.trim();
+            const lugar = document.getElementById('lugar').value.trim();
+            
+            if(!puesto) { 
+                alert("✏️ Por favor, escribe un puesto de trabajo"); 
+                return; 
+            }
+
+            puestoActual = puesto;
+            lugarActual = lugar;
+            indiceActual = 0;
+            busquedaActiva = true;
+            
+            guardarEstado();
+            actualizarPanelBusqueda();
+            document.getElementById('mensajePanel').innerHTML = "✅ Búsqueda iniciada. Pulsa ABRIR para comenzar";
+        }
+
+        function actualizarPanelBusqueda() {
+            if (!busquedaActiva || indiceActual >= portales.length) {
+                document.getElementById('contadorPanel').textContent = "0/37";
+                document.getElementById('nombrePortal').textContent = "---";
+                document.getElementById('indicePortal').textContent = "Inicia una búsqueda";
+                document.getElementById('btnAbrir').disabled = true;
+                document.getElementById('btnSiguiente').disabled = true;
+                return;
+            }
+
+            const portal = portales[indiceActual];
+            
+            document.getElementById('contadorPanel').textContent = `${indiceActual + 1}/${portales.length}`;
+            document.getElementById('nombrePortal').textContent = portal.n;
+            document.getElementById('indicePortal').textContent = `Portal ${indiceActual + 1} de ${portales.length}`;
+            document.getElementById('btnAbrir').disabled = false;
+            document.getElementById('btnSiguiente').disabled = false;
+            
+            document.getElementById('mensajePanel').innerHTML = `📌 Actual: ${portal.n}`;
+            
+            document.querySelectorAll('.btn-portal').forEach(el => el.classList.remove('actual'));
+            const portalElement = document.getElementById('portal-' + indiceActual);
+            if (portalElement) portalElement.classList.add('actual');
+        }
+
+        function abrirPortalActual() {
+            if (!busquedaActiva || indiceActual >= portales.length) return;
+            
+            const portal = portales[indiceActual];
+            const url = construirURLPortal(portal, puestoActual, lugarActual);
+            
+            marcarVisitado(indiceActual);
+            window.open(url, '_blank');
+            
+            document.getElementById('mensajePanel').innerHTML = `✅ Abierto: ${portal.n}`;
+            guardarEstado();
+        }
+
+        function marcarSiguiente() {
+            if (!busquedaActiva) return;
+            
+            marcarVisitado(indiceActual);
+            indiceActual++;
+            
+            if (indiceActual < portales.length) {
+                actualizarPanelBusqueda();
+                document.getElementById('mensajePanel').innerHTML = `➡️ Siguiente: ${portales[indiceActual].n}`;
+            } else {
+                document.getElementById('mensajePanel').innerHTML = "🎉 ¡BÚSQUEDA COMPLETADA! Has visto los 37 portales";
+                document.getElementById('contadorPanel').textContent = "37/37";
+                document.getElementById('nombrePortal').textContent = "COMPLETADO";
+                document.getElementById('btnAbrir').disabled = true;
+                document.getElementById('btnSiguiente').disabled = true;
+                busquedaActiva = false;
+            }
+            
+            guardarEstado();
+        }
+
+        function reiniciarBusqueda() {
+            indiceActual = 0;
+            busquedaActiva = false;
+            localStorage.removeItem('estadoBusqueda');
+            
+            document.getElementById('contadorPanel').textContent = "0/37";
+            document.getElementById('nombrePortal').textContent = "---";
+            document.getElementById('indicePortal').textContent = "Inicia una búsqueda";
+            document.getElementById('btnAbrir').disabled = true;
+            document.getElementById('btnSiguiente').disabled = true;
+            document.getElementById('mensajePanel').innerHTML = "🔄 Búsqueda reiniciada";
+            
+            document.querySelectorAll('.btn-portal').forEach(el => el.classList.remove('actual'));
+        }
+
+        function marcarVisitado(index) {
+            const btn = document.getElementById('portal-' + index);
+            if (btn && !btn.classList.contains('visitado')) {
+                btn.classList.add('visitado');
+                localStorage.setItem('visitado-' + index, 'true');
+            }
+        }
+
+        function alternarLista() {
+            const lista = document.getElementById('listaPortales');
+            const btn = document.getElementById('btnToggle');
+            const estaOculto = lista.style.display === 'none' || lista.style.display === '';
+            lista.style.display = estaOculto ? 'block' : 'none';
+            btn.innerText = estaOculto ? "📋 OCULTAR LISTA" : "📋 MOSTRAR LISTA COMPLETA";
+        }
+
+        function agregarSeguimiento() {
+            const puesto = document.getElementById('seguimiento-puesto').value.trim();
+            const fecha = document.getElementById('seguimiento-fecha').value;
+            const notas = document.getElementById('seguimiento-notas').value.trim();
+            
+            if (!puesto) {
+                alert("✏️ Escribe el nombre de la oferta");
+                return;
+            }
+
+            const seguimientos = JSON.parse(localStorage.getItem('seguimientos') || '[]');
+            const nuevoSeguimiento = {
+                id: Date.now(),
+                puesto: puesto,
+                fecha: fecha || new Date().toISOString().split('T')[0],
+                notas: notas || '',
+                completado: false
+            };
+            
+            seguimientos.unshift(nuevoSeguimiento);
+            localStorage.setItem('seguimientos', JSON.stringify(seguimientos));
+            
+            document.getElementById('seguimiento-puesto').value = '';
+            document.getElementById('seguimiento-fecha').value = '';
+            document.getElementById('seguimiento-notas').value = '';
+            
+            cargarSeguimientos();
+        }
+
+        function cargarSeguimientos() {
+            const lista = document.getElementById('seguimientos-lista');
+            const seguimientos = JSON.parse(localStorage.getItem('seguimientos') || '[]');
+            
+            if (seguimientos.length === 0) {
+                lista.innerHTML = '<div style="text-align:center; color:#64748b; padding:20px;">📭 No hay seguimientos. ¡Añade el primero!</div>';
+                return;
+            }
+
+            lista.innerHTML = seguimientos.map(s => `
+                <div class="seguimiento-item ${s.completado ? 'completado' : ''}">
+                    <button class="seguimiento-borrar" onclick="borrarSeguimiento(${s.id})">×</button>
+                    <div class="seguimiento-fecha">${new Date(s.fecha).toLocaleDateString('es-ES')}</div>
+                    <div class="seguimiento-notas">${s.puesto}</div>
+                    ${s.notas ? `<div style="font-size:0.85rem; color:#64748b; margin-top:5px;">📝 ${s.notas}</div>` : ''}
+                    <div style="margin-top:10px;">
+                        <button onclick="toggleCompletado(${s.id})" style="padding:8px 12px; font-size:0.85rem; background:${s.completado ? '#ef4444' : '#f59e0b'}; width: auto;">
+                            ${s.completado ? '↩️ Reabrir' : '✅ Marcar completado'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCompletado(id) {
+            const seguimientos = JSON.parse(localStorage.getItem('seguimientos') || '[]');
+            const index = seguimientos.findIndex(s => s.id === id);
+            if (index !== -1) {
+                seguimientos[index].completado = !seguimientos[index].completado;
+                localStorage.setItem('seguimientos', JSON.stringify(seguimientos));
+                cargarSeguimientos();
+            }
+        }
+
+        function borrarSeguimiento(id) {
+            if (confirm('¿Eliminar este seguimiento?')) {
+                let seguimientos = JSON.parse(localStorage.getItem('seguimientos') || '[]');
+                seguimientos = seguimientos.filter(s => s.id !== id);
+                localStorage.setItem('seguimientos', JSON.stringify(seguimientos));
+                cargarSeguimientos();
+            }
+        }
+
+        function limpiarTodo() {
+            if(confirm("⚠️ ¿Seguro? Se borrarán todos los portales visitados y seguimientos")) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        function abrirValoracion() {
+            alert('⭐ Apoya a Tierra de Esperanza con tu donativo o voluntariado');
+        }
+    </script>
+</body>
+</html>
